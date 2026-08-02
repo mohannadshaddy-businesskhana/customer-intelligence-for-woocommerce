@@ -284,26 +284,26 @@ class CINTEL_REST_API {
         $allowed = array( 'predicted_clv', 'total_spent', 'total_orders', 'days_since_last_order', 'last_order_date', 'email' );
         $orderby = in_array( $orderby, $allowed, true ) ? $orderby : 'predicted_clv';
 
-        $where = 'WHERE total_orders > 0';
-        $args  = array();
+        // Built as a fixed fragment carrying only placeholders, so the SQL can stay inline
+        // inside prepare() below — Plugin Check rejects pre-assembled query variables.
+        $search_sql  = '';
+        $search_args = array();
 
         if ( $search ) {
-            $where .= ' AND email LIKE %s';
-            $args[] = '%' . $wpdb->esc_like( $search ) . '%';
+            $search_sql  = ' AND email LIKE %s';
+            $search_args = array( '%' . $wpdb->esc_like( $search ) . '%' );
         }
 
-        $count_query = "SELECT COUNT(*) FROM {$table} {$where}";
-        $data_query  = "SELECT * FROM {$table} {$where} ORDER BY {$orderby} {$order} LIMIT %d OFFSET %d";
-        $args_count  = $args;
-        $args[]      = $limit;
-        $args[]      = $offset;
+        if ( $search_args ) {
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $search_sql's only variable part is the %s placeholder filled by $search_args; table name derives from $wpdb->prefix.
+            $total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE total_orders > 0{$search_sql}", ...$search_args ) );
+        } else {
+            $total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table} WHERE total_orders > 0" );
+        }
 
-        $total = (int) ( empty( $args_count )
-            ? $wpdb->get_var( $count_query )
-            : $wpdb->get_var( $wpdb->prepare( $count_query, ...$args_count ) )
-        );
-
-        $customers = $wpdb->get_results( $wpdb->prepare( $data_query, ...$args ) );
+        $data_args = array_merge( $search_args, array( $limit, $offset ) );
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $orderby is whitelisted against $allowed above, $order is a literal ASC/DESC, $search_sql carries only a %s placeholder.
+        $customers = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE total_orders > 0{$search_sql} ORDER BY {$orderby} {$order} LIMIT %d OFFSET %d", ...$data_args ) );
 
         return rest_ensure_response( array(
             'customers'   => $customers,

@@ -177,18 +177,18 @@ class CINTEL_WC_Integration {
             '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' .
             '<div><strong>%s</strong><br><span style="font-size:20px">%s</span></div>' .
             '<div><strong>%s</strong><br><span style="font-size:20px">%s</span></div>' .
-            '<div><strong>%s</strong><br><span style="font-size:20px;color:#f97316">%d</span></div>' .
+            '<div><strong>%s</strong><br><span style="font-size:20px;color:#f97316">%s</span></div>' .
             '<div><strong>%s</strong><br><span style="font-size:20px">%s%%</span></div>' .
             '</div>' .
             '<p><a href="%s" class="button">%s</a></p>',
             esc_html__( 'Total Customers', 'customer-intelligence-for-woocommerce' ),
-            number_format_i18n( $total ),
+            esc_html( number_format_i18n( $total ) ),
             esc_html__( 'Avg CLV', 'customer-intelligence-for-woocommerce' ),
-            wc_price( $avg_clv ),
+            wp_kses_post( wc_price( $avg_clv ) ),
             esc_html__( 'At Risk', 'customer-intelligence-for-woocommerce' ),
-            $at_risk,
+            esc_html( number_format_i18n( $at_risk ) ),
             esc_html__( 'Retention Rate', 'customer-intelligence-for-woocommerce' ),
-            $retention,
+            esc_html( $retention ),
             esc_url( admin_url( 'admin.php?page=cintel-dashboard' ) ),
             esc_html__( 'View Full Dashboard', 'customer-intelligence-for-woocommerce' )
         );

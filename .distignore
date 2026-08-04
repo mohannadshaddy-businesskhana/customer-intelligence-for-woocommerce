@@ -1,0 +1,16 @@
+# Files excluded from the distributed WordPress.org package.
+# src/ is deliberately KEPT: shipping the unminified React sources alongside
+# build/ satisfies WP.org Guidelines 1 & 4 (source availability) in the package
+# itself, not only via the repo link in readme.txt.
+/.git
+/.github
+/.gitignore
+/.distignore
+/.editorconfig
+/node_modules
+/package.json
+/package-lock.json
+/tests
+/README.md
+/STORE_LISTING.md
+/CHROME_SUBMIT_CHECKLIST.md

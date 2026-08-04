@@ -4,7 +4,7 @@ Tags: woocommerce, analytics, clv, rfm, churn
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,6 +86,12 @@ Users need the `manage_woocommerce` capability (Shop Manager or Administrator).
 
 == Changelog ==
 
+= 1.0.1 =
+* Hardening: all admin dashboard widget output is now escaped at the point of output.
+* Hardening: REST API sorting parameters are restricted to an explicit allow-list before reaching the query.
+* Hardening: CSV export is built in memory instead of using direct filesystem writes.
+* No changes to features, settings, or stored data. Upgrading is safe and requires no action.
+
 = 1.0.0 =
 * Initial release.
 * CLV calculation engine.
@@ -99,5 +105,21 @@ Users need the `manage_woocommerce` capability (Shop Manager or Administrator).
 
 == Upgrade Notice ==
 
+= 1.0.1 =
+Internal security hardening of admin output, REST sorting, and CSV export. No feature or data changes.
+
 = 1.0.0 =
 Initial release of Customer Intelligence for WooCommerce.
+
+== Development ==
+
+Development happens in the open. The full, unminified source (including the React sources under `src/` used to build the admin app) is available at:
+
+https://github.com/mohannadshaddy-businesskhana/customer-intelligence-for-woocommerce
+
+To build the admin assets from source:
+
+1. `npm install`
+2. `npm run build`
+
+This produces the compiled files in `build/` using @wordpress/scripts (webpack).

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Customer Intelligence for WooCommerce
  * Description: WordPress-native customer analytics for WooCommerce: CLV, RFM segmentation, churn prediction, and cohort analysis. All data stays on your server.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 5.8
  * Tested up to: 7.0
  * Requires PHP: 7.4
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CINTEL_VERSION', '1.0.0' );
+define( 'CINTEL_VERSION', '1.0.1' );
 define( 'CINTEL_PLUGIN_FILE', __FILE__ );
 define( 'CINTEL_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CINTEL_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

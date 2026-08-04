@@ -1,0 +1,38 @@
+name: Deploy to WordPress.org
+
+# نشر Customer Intelligence إلى WP.org SVN — device-off، الاعتمادات في GitHub Secrets (بند 17).
+# يُشغَّل بدفع git tag (مثل 1.0.1). دفع التاج = الفعل الأحمر الوحيد؛ لا شيء ينشر بدونه.
+# ملاحظة: SVN_PASSWORD لحساب عليه 2FA يجب أن يكون "SVN password" المنفصل من WP.org،
+# لا باسوورد الحساب (الدرس المستفاد من نشر Data Hygiene).
+
+on:
+  push:
+    tags: ['*']
+  workflow_dispatch: {}
+
+jobs:
+  deploy:
+    name: Deploy to WordPress.org SVN
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # يُبنى الـadmin app من المصدر كي تطابق ملفات build/ المشحونة محتوى src/.
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build assets
+        run: npm run build
+
+      - name: WordPress Plugin Deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: customer-intelligence-for-woocommerce
+          VERSION: "1.0.1"

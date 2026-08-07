@@ -17,7 +17,7 @@ Customer analytics for WooCommerce: lifetime value, RFM segmentation, churn risk
 = Why this plugin =
 
 * **100% WordPress-Native** — Your customer data stays on your server. No external APIs, no SaaS subscriptions.
-* **Affordable** — Free open-source alternative to Metorik ($50-200/mo) and Glew.io ($79+/mo).
+* **Free and open source** — GPL-licensed, no subscription and no per-order fees, unlike the hosted SaaS analytics services commonly used with WooCommerce.
 * **Fast and lightweight** — Background processing via WP-Cron, no impact on storefront performance.
 * **HPOS Compatible** — Works with WooCommerce High-Performance Order Storage.
 
@@ -90,6 +90,7 @@ Users need the `manage_woocommerce` capability (Shop Manager or Administrator).
 * Hardening: all admin dashboard widget output is now escaped at the point of output.
 * Hardening: REST API sorting parameters are restricted to an explicit allow-list before reaching the query.
 * Hardening: CSV export is built in memory instead of using direct filesystem writes.
+* Readme: removed third-party pricing figures that could not be verified against the vendors' published pricing.
 * No changes to features, settings, or stored data. Upgrading is safe and requires no action.
 
 = 1.0.0 =
